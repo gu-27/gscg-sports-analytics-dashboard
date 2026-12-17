@@ -3,47 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sports Analytics & Science Programs</title>
+<title>GSCG | Sports Analytics & Science Programs</title>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 <!-- GU Brand: Adobe Typekit (Proxima Nova + Adelle) -->
 <link rel="stylesheet" href="https://use.typekit.net/zaj3ayb.css">
 <!-- GU Brand: Figtree — free fallback when Typekit unavailable -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
 
-    --gu-font-sans:  "proxima-nova", "figtree", Arial, Helvetica, sans-serif;
-    --gu-font-serif: "adelle", "figtree", Georgia, serif;
-    --gu-blue:       #06274F;
-    --gu-blue-dk:    #041E42;
-    --gu-river-blue: #5E8AB4;
+    --gu-font-sans:  "Barlow", "figtree", Arial, Helvetica, sans-serif;
+    --gu-font-serif: "Barlow Condensed", "Barlow", Arial, sans-serif;
+    --gu-blue:       #14213D;
+    --gu-blue-dk:    #0E182D;
+    --gu-river-blue: #B4BECA;
+    --gscg-navy:     #14213D;
+    --gscg-red:      #E4002B;
+    --gscg-cream:    #F5F3EE;
     --gu-wheat:      #DECB99;
     --gu-warm-beige: #E4E1DC;
     --gu-basalt:     #434854;
   }
 
-  body { font-family: var(--gu-font-sans); background: #0b1929; color: #1e293b; }
+  body { font-family: var(--gu-font-sans); background: var(--gscg-navy); color: #1e293b; }
 
-  .header { background: linear-gradient(135deg, var(--gu-blue-dk) 0%, var(--gu-blue) 100%); color: white; padding: 18px 32px; display:flex; align-items:center; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .header { background: var(--gscg-red); color: white; padding: 18px 32px; display:flex; align-items:center; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,.06); }
   
-  .header-left h1 { font-family: var(--gu-font-serif); font-size: 1.55rem; font-weight: 700; letter-spacing: -0.4px; }
-  .header-left p { color: rgba(222,203,153,.88); font-size: 0.88rem; margin-top: 3px; }
+  .header-left { display:flex; align-items:center; gap:18px; }
+  .header-logo { width:54px; height:auto; flex:none; }
+  .header-left h1 { font-family: var(--gu-font-serif); font-size: 1.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; }
+  .header-left p { color: rgba(255,255,255,.92); font-size: 0.9rem; margin-top: 5px; font-weight: 600; letter-spacing: .02em; }
   .header-right { display:flex; gap:10px; align-items:center; }
-  .export-btn { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; border:1.5px solid rgba(255,255,255,.3); background:transparent; color:rgba(255,255,255,.8); font-size:.85rem; cursor:pointer; transition:all .2s; }
-  .export-btn:hover { border-color:var(--gu-wheat); color:var(--gu-wheat); background:rgba(222,203,153,.08); }
+  .export-btn { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; border:1.5px solid rgba(255,255,255,.7); background:transparent; color:#fff; font-size:.85rem; cursor:pointer; transition:all .2s; }
+  .export-btn:hover { border-color:#fff; color:var(--gscg-red); background:#fff; }
 
   /* Nav shell — tabs + filter bar sticky together */
   .nav-shell { position:sticky; top:0; z-index:100; }
 
   /* Tabs */
-  .tabs { background:linear-gradient(180deg,#051c3a 0%,#06274f 100%); padding:0 28px; display:flex; gap:2px; }
+  .tabs { background:var(--gscg-navy); padding:0 28px; display:flex; gap:2px; }
   .tab-btn { display:inline-flex; align-items:center; gap:7px; padding:12px 18px; font-size:.9rem; font-weight:500; color:rgba(255,255,255,.75); border:none; background:none; cursor:pointer; border-bottom:2px solid transparent; transition:color .18s, border-color .18s, background .18s; white-space:nowrap; border-radius:6px 6px 0 0; position:relative; letter-spacing:.01em; }
   .tab-btn svg { opacity:.6; transition:opacity .18s; }
-  .tab-btn.active { color:#fff; border-bottom-color:#5e8ab4; font-weight:650; background:rgba(255,255,255,.06); }
+  .tab-btn.active { color:#fff; border-bottom-color:var(--gscg-red); font-weight:650; background:rgba(255,255,255,.06); }
   .tab-btn.active svg { opacity:1; }
   .tab-btn:hover:not(.active) { color:#fff; background:rgba(255,255,255,.05); }
   .tab-btn:hover:not(.active) svg { opacity:.85; }
@@ -441,8 +447,11 @@
 
 <div class="header">
   <div class="header-left">
-    <h1>Sports Analytics &amp; Science Programs</h1>
-    <p>56 programs across the US &mdash; Gonzaga University SBA research dashboard</p>
+    <img class="header-logo" src="assets/gscg-logo-white.png" alt="GSCG logo">
+    <div>
+      <h1>Sports Analytics &amp; Science Programs</h1>
+      <p>Gonzaga Sport Consulting Group &middot; 56 programs across the US</p>
+    </div>
   </div>
   <div class="header-right">
     <button class="export-btn" id="exportBtn">
